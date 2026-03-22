@@ -17,7 +17,7 @@ Including another URLconf
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path
+from django.urls import path 
 from app import views
 
 urlpatterns = [
@@ -31,7 +31,8 @@ urlpatterns = [
     path('filter_1000_to_1999',views.filter_1000_to_1999,name='filter_1000_to_1999'),
     path('filter_above_2000',views.filter_above_2000,name='filter_above_2000'),
     path('item/', views.item, name='item'),
-    
+    path('edit/',views.edit, name='edit'),
+    path('delete/',views.delete, name='delete')
     
     
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

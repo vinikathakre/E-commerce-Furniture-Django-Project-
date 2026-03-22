@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Product List</title>
 
@@ -26,17 +27,28 @@
             background: white;
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
             transition: 0.4s;
             transform: translateY(30px);
             opacity: 0;
             animation: fadeUp 0.6s ease forwards;
         }
 
-        .card:nth-child(1){animation-delay:0.1s;}
-        .card:nth-child(2){animation-delay:0.2s;}
-        .card:nth-child(3){animation-delay:0.3s;}
-        .card:nth-child(4){animation-delay:0.4s;}
+        .card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
 
         @keyframes fadeUp {
             to {
@@ -47,7 +59,7 @@
 
         .card:hover {
             transform: translateY(-10px) scale(1.03);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
         }
 
         .card img {
@@ -119,38 +131,50 @@
 
 <body>
 
-<h2>Product List</h2>
+    <h2>Product List</h2>
 
-<div class="container">
-    {% for p in data %}
-    <div class="card">
+    <div class="container">
+        {% for p in data %}
+        <div class="card">
 
-        {% if p.image %}
+            {% if p.image %}
             <img src="{{ p.image.url }}" alt="product">
-        {% else %}
+            {% else %}
             <img src="https://via.placeholder.com/300x170?text=No+Image">
-        {% endif %}
+            {% endif %}
 
-        <div class="card-body">
-            <div class="name">{{ p.name }}</div>
-            <div class="price">₹ {{ p.price }}</div>
+            <div class="card-body">
+                <div class="name">{{ p.name }}</div>
+                <div class="price">₹ {{ p.price }}</div>
 
-            <div class="details">
-                Company: {{ p.company }} <br>
-                Size: {{ p.size }}
+                <div class="details">
+                    Company: {{ p.company }} <br>
+                    Size: {{ p.size }}
+                </div>
+
+                <div class="btn-group">
+                    <form action="{% url 'edit' %}" method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="id" value="{{ p.id }}">
+                        <input type="hidden" name="name" value="{{ p.name }}">
+                        <button type="submit" class="btn edit">Edit</button>
+                    </form>
+
+                    <!-- Delete -->
+                    <form action="{% url 'delete' %}" method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="id" value="{{ p.id }}">
+                        <button type="submit" class="btn delete">Delete</button>
+                    </form>
+                </div>
             </div>
 
-            <div class="btn-group">
-                <a href="#" class="btn edit">Edit</a>
-                <a href="#" class="btn delete" onclick="return confirm('Are you sure?')">Delete</a>
-            </div>
         </div>
-
-    </div>
-    {% empty %}
+        {% empty %}
         <p class="empty">No data available</p>
-    {% endfor %}
-</div>
+        {% endfor %}
+    </div>
 
 </body>
+
 </html>

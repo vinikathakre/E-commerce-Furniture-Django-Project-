@@ -1,8 +1,8 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect,get_object_or_404
 from .models import Furniture
 
 
-# Create your views here.
+# Create your views here. 
 def landing(request):
     Furniture_data = Furniture.objects.all()
     print(Furniture_data)
@@ -100,3 +100,26 @@ def item(request):
     Furniture_data = Furniture.objects.all()
     print(Furniture_data)
     return render(request, 'item.html', {'data': Furniture_data})
+
+def edit(request):
+    if request.method == 'POST':
+        id = request.POST.get('id')
+
+        product = get_object_or_404(Product, id=id)
+
+        # yaha aap change kar sakte ho (abhi demo ke liye name update)
+        product.name = product.name + " (Edited)"
+        product.save() 
+
+    return (req,'item.html')  # index ya list page
+
+def delete(request):
+    if request.method == 'POST':
+        id = request.POST.get('id')   # ✔ sahi tarika
+
+        print(id)
+
+        product = get_object_or_404(Furniture, id=id)  # ✔ model name change
+        product.delete()
+
+    return redirect('item')
