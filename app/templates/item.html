@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product List</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            transition: 0.4s;
+            transform: translateY(30px);
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .card:nth-child(1){animation-delay:0.1s;}
+        .card:nth-child(2){animation-delay:0.2s;}
+        .card:nth-child(3){animation-delay:0.3s;}
+        .card:nth-child(4){animation-delay:0.4s;}
+
+        @keyframes fadeUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+            margin: 6px 0;
+        }
+
+        .details {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .edit {
+            background: #16a34a;
+        }
+
+        .edit:hover {
+            background: #15803d;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        .delete:hover {
+            background: #b91c1c;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            margin-top: 40px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h2>Product List</h2>
+
+<div class="container">
+    {% for p in data %}
+    <div class="card">
+
+        {% if p.image %}
+            <img src="{{ p.image.url }}" alt="product">
+        {% else %}
+            <img src="https://via.placeholder.com/300x170?text=No+Image">
+        {% endif %}
+
+        <div class="card-body">
+            <div class="name">{{ p.name }}</div>
+            <div class="price">₹ {{ p.price }}</div>
+
+            <div class="details">
+                Company: {{ p.company }} <br>
+                Size: {{ p.size }}
+            </div>
+
+            <div class="btn-group">
+                <a href="#" class="btn edit">Edit</a>
+                <a href="#" class="btn delete" onclick="return confirm('Are you sure?')">Delete</a>
+            </div>
+        </div>
+
+    </div>
+    {% empty %}
+        <p class="empty">No data available</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

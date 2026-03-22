@@ -1,0 +1,138 @@
+
+<style>
+/* RESET & BODY */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+}
+
+/* CENTERING */
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* FORM CONTAINER */
+.form-container {
+    background: #ffffff;
+    width: 400px;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+    animation: slideFade 0.7s ease forwards;
+}
+
+/* FORM TITLE */
+.form-container h2{
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1e293b;
+    letter-spacing: 1px;
+}
+
+/* ANIMATION */
+@keyframes slideFade {
+    0% { transform: translateY(-30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* INPUT GROUP */
+.form-group{
+    margin-bottom: 18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+    color:#334155;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    font-size:14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 8px rgba(37,99,235,0.3);
+    outline: none;
+}
+
+/* FILE INPUT */
+.form-group input[type="file"]{
+    padding: 6px;
+}
+
+/* SUBMIT BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    background: linear-gradient(45deg, #2563eb, #1e40af);
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: linear-gradient(45deg, #1e40af, #2563eb);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+</style>
+
+<div class="main">
+    <div class="form-container">
+        <h2>Add Product</h2>
+        <form action="{% url 'product_detail' %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" placeholder="Enter product name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Size</label>
+                <input type="text" placeholder="Enter size" name="size" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Price</label>
+                <input type="number" placeholder="Enter price" name="price" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Company</label>
+                <input type="text" placeholder="Company name" name="company" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Product Photo</label>
+                <input type="file" name="photo" required>
+            </div>
+            
+            <button type="submit">Add Product</button>
+        </form>
+    </div>
+</div>
