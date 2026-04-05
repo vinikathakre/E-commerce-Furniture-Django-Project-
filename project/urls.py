@@ -24,6 +24,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.landing,name='landing'),
     path('add/',views.add,name='add'),
+    
     path('product_detail/',views.product_detail,name='product_detail'),
     path('sort_alphabetically/', views.sort_alphabetically, name='sort_alphabetically'),
     path('below_499/',views.below_499,name='below_499'),
@@ -32,7 +33,9 @@ urlpatterns = [
     path('filter_above_2000',views.filter_above_2000,name='filter_above_2000'),
     path('item/', views.item, name='item'),
     path('edit/',views.edit, name='edit'),
-    path('delete/',views.delete, name='delete')
+    path('delete/',views.delete, name='delete'),
+    path('enquiry/',views.enquiry, name='enquiry')
+    
     
     
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect,get_object_or_404
-from .models import Furniture
+from .models import Furniture,Enquiry
 
 
 # Create your views here. 
@@ -11,6 +11,7 @@ def landing(request):
 def add(req):
     return render(req,'add.html')
 
+    
 def product_detail(req):
     if req.method == 'POST':
         n = req.POST.get('name')
@@ -123,3 +124,7 @@ def delete(request):
         product.delete()
 
     return redirect('item')
+
+def enquiry(req):
+    return (req,'landing.html') 
+     

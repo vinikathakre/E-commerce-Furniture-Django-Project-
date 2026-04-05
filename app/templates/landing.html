@@ -178,6 +178,7 @@ footer .socials a:hover{color:#2563eb;}
     <div class="nav-right">
         <a href="{% url 'add' %}">Add Product</a>
         <a href="{% url 'item' %}">Items</a>
+        
     </div>
 </div>
 
@@ -253,10 +254,14 @@ footer .socials a:hover{color:#2563eb;}
 <!-- CONTACT SECTION -->
 <div class="contact">
     <h2>Contact Us</h2>
-    <form action="#" method="POST">
-        <input type="text" placeholder="Your Name" required>
-        <input type="email" placeholder="Your Email" required>
-        <textarea placeholder="Your Message" rows="5" required></textarea>
+    <form action="{% url 'enquiry' %}" method="POST" >
+        {% csrf_token %}
+        <input type="text" placeholder="Your Name" name="name" required>
+        <input type="email" placeholder="Your Email" name="email" required>
+
+        
+
+        <textarea placeholder="Your Message" name="messege" rows="5" required></textarea>
         <button type="submit">Send Message</button>
     </form>
 </div>
